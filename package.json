@@ -1,0 +1,33 @@
+{
+  "name": "consistent-hashing-demo",
+  "version": "1.0.0",
+  "description": "Consistent hashing ring with PostgreSQL nodes and visual UI",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:client": "cd client && npm run dev",
+    "build:client": "cd client && npm install && npm run build",
+    "migrate": "node src/db/migrate.js",
+    "migrate:down": "node src/db/migrate.js down",
+    "test": "node --test tests/**/*.test.js",
+    "test:unit": "node --test tests/hashRing.test.js",
+    "test:integration": "node --test tests/integration.test.js",
+    "test:stress": "RUN_STRESS=1 node --test tests/stress-sharding.test.js",
+    "test:stress:1m": "RUN_STRESS=1 STRESS_USER_COUNT=1000000 STRESS_CONCURRENCY=128 node --test tests/stress-sharding.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "joi": "^17.13.3",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}
